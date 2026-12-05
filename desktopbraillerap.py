@@ -181,7 +181,7 @@ class Api:
         global filename
 
         fname = window.create_file_dialog(
-            webview.SAVE_DIALOG,
+            webview.FileDialog.SAVE,
             allow_multiple=False,
             file_types=(filterstring[0] + " " + filter[0], filterstring[1] + " " +filter[1]),
         )
@@ -215,7 +215,7 @@ class Api:
             return ""
 
         fname = window.create_file_dialog(
-            webview.SAVE_DIALOG,
+            webview.FileDialog.SAVE,
             allow_multiple=False,
             file_types=(filterstring[0] + " " + filter[0], filterstring[1] + " " +filter[1]),
         )
@@ -249,12 +249,13 @@ class Api:
         if len(filterstring) < 2 or len(filter) < 2:
             js["error"] = "incorrect file filter"
             return json.dumps(js)
-
+        print (filterstring)
+        print (filter)
         # open common dialog
         listfiles = window.create_file_dialog(
-            webview.OPEN_DIALOG,
+            webview.FileDialog.OPEN,
             allow_multiple=False,
-            file_types=(filterstring[0] + " " + filter[0], filterstring[1] + " " +filter[1]),
+            file_types=(filterstring[0] + " " + filter[0], filterstring[1] + " " + filter[1]),
         )
         if not listfiles:
             return json.dumps(js)
@@ -283,7 +284,7 @@ class Api:
 
         # open common dialog
         listfiles = window.create_file_dialog(
-            webview.OPEN_DIALOG,
+            webview.FileDialog.OPEN,
             allow_multiple=False,
             file_types=(filterstring[0] + " " + filter[0], filterstring[1] + " " +filter[1]),
         )
