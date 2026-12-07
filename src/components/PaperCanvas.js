@@ -633,6 +633,8 @@ class PaperCanvas extends React.Component {
 
   handleKeyUp(event) {
     console.log(`Key "${event.key}" pressed [event: keyup]`)
+    console.log (event);
+    console.log (event.event.srcElement);
     if (this.selected.isCurrentSelection()) {
       if (event.key === "up") {
         this.selected.offsetPosition(0, -1);
@@ -1325,8 +1327,9 @@ class PaperCanvas extends React.Component {
     return (
       <>
         <div id="falsediv" ref={this.divref} onKeyUp={this.handleKeyUp}>
-          <canvas id={this.props.Id} ref={this.canvasRef} /*onKeyDown={this.handleKeyPress}*/ resize hdpi>
+          <canvas id={this.props.Id} ref={this.canvasRef} /*onKeyDown={this.handleKeyPress}*/ resize hdpi tabIndex={0}>
             {this.props.children}
+            
           </canvas>
 
         </div>

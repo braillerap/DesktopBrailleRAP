@@ -170,6 +170,9 @@ const Position = () => {
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {
                                         handleSetPosition(e);
+                                        e.preventDefault();
+                                    }else{
+                                        e.stopPropagation();
                                     }
                                 }}
                             />
@@ -184,6 +187,11 @@ const Position = () => {
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {
                                         handleSetPosition(e);
+                                        e.preventDefault();
+                                    }
+                                    else
+                                    {
+                                        e.stopPropagation();
                                     }
                                 }}
                             />
@@ -199,7 +207,13 @@ const Position = () => {
                                 name="myInputA"
                                 className='textedit w-25'
                                 onChange={(e) => { setNewAngle(e.target.value) }}
-                                onKeyDown={(e) => { if (e.key === "Enter") { handleSetAngle(e); } }} />
+                                onKeyDown={(e) => {
+                                     if (e.key === "Enter") { 
+                                        handleSetAngle(e); 
+                                        e.preventDefault();
+                                    } else{
+                                        e.stopPropagation();
+                                    } }} />
                         </label>
                     </p>
 
@@ -215,7 +229,14 @@ const Position = () => {
                                 name="myInputS"
                                 className='textedit w-25'
                                 onChange={(e) => { setNewScale(e.target.value) }}
-                                onKeyDown={(e) => { if (e.key === "Enter") { handleSetScale(e); } }}
+                                onKeyDown={(e) => { 
+                                    if (e.key === "Enter") { 
+                                    handleSetScale(e); 
+                                    e.preventDefault();
+                                } 
+                                else
+                                    e.stopPropagation();
+                            }}
                             />
                         </label>
                     </div>
