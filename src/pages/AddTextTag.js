@@ -149,6 +149,11 @@ class InputTextTag extends React.Component {
         this.altcode = ""; // reset character code value
       }
     }
+    else
+    {
+      // avoid event to "bubble" to the canvas
+      event.stopPropagation ();
+    }
   }
 
   handleKeyUp(event) {
@@ -198,6 +203,11 @@ class InputTextTag extends React.Component {
         //this.props.textcb(ntxt);
         event.preventDefault();
       }
+    }
+    else
+    {
+      // avoid event to bubble to the canvas
+      event.stopPropagation ();
     }
 
   }

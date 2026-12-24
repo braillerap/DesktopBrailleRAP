@@ -75,7 +75,7 @@ class PaperCanvas extends React.Component {
     this.setScaleCurrent = this.setScaleCurrent.bind(this);
     
     this.exportJSON = this.exportJSON.bind(this);
-    this.handleKeyPress = this.handleKeyPress.bind(this);
+    //this.handleKeyPress = this.handleKeyPress.bind(this);
     this.handleKeyUp = this.handleKeyUp.bind(this);
 
     this.testPaper1 = this.testPaper1.bind(this);
@@ -195,8 +195,8 @@ class PaperCanvas extends React.Component {
   forceCanvasPixelSize() {
     let canvasWidth = this.canvasRef.current.offsetWidth /*/ window.devicePixelRatio*/;
     let canvasHeight = this.canvasRef.current.offsetHeight /*/ window.devicePixelRatio*/;
-    let parentheight = this.divref.current.offsetHeight;
-    let parentwidth = this.divref.current.offsetWidth;
+    //let parentheight = this.divref.current.offsetHeight;
+    //let parentwidth = this.divref.current.offsetWidth;
 
     //console.log ("canvas new size", canvasWidth, canvasHeight, parentwidth, parentheight);
     this.paper.project.view.viewSize = [canvasWidth, canvasHeight];
@@ -625,9 +625,11 @@ class PaperCanvas extends React.Component {
     }
   }
 
+  /*
   handleKeyPress(event) {
     console.log(`Key "${event.key}" pressed [event: keydown]`)
   }
+    */
 
   handleKeyUp(event) {
     console.log(`Key "${event.key}" pressed [event: keyup]`)
@@ -1323,7 +1325,7 @@ class PaperCanvas extends React.Component {
     return (
       <>
         <div id="falsediv" ref={this.divref} onKeyUp={this.handleKeyUp}>
-          <canvas id={this.props.Id} ref={this.canvasRef} onKeyDown={this.handleKeyPress} resize hdpi>
+          <canvas id={this.props.Id} ref={this.canvasRef} /*onKeyDown={this.handleKeyPress}*/ resize hdpi>
             {this.props.children}
           </canvas>
 

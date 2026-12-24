@@ -69,6 +69,10 @@ const File = (props) => {
                     GetLocaleString("file.desktopfile"),     //"Fichier desktop",
                     GetLocaleString("file.all")              //"Tous"
                 ]
+                 let types = [
+                "(*.brp)", 
+                "(*.*)"
+                ];
                 backend.save_file(data, dialogtitle, filter);
                 
                 // TODO: dsplay error to user
@@ -93,7 +97,11 @@ const File = (props) => {
                 GetLocaleString("file.desktopfile"), //"Fichier desktop",
                 GetLocaleString("file.all") //"Tous"
             ]
-            await backend.saveas_file(data, dialogtitle, filter);
+            let types = [
+                "(*.brp)", 
+                "(*.*)"
+            ];
+            await backend.saveas_file(data, dialogtitle, filter, types);
             //window.pywebview.api.saveas_file(data, dialogtitle, filter);
             // TODO: display error to the user
         }
