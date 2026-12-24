@@ -981,8 +981,10 @@ class PaperCanvas extends React.Component {
     if (this.selected.isCurrentSelection()) {
       // save some values for geometric manipulation
       this.clicked_down = this.paper.project.activeLayer.globalToLocal(event.point);
-      this.orig_scale = 1; //this.getScaleItem(this.selected);
-
+      
+      this.orig_scale = 1; 
+      if (this.selected)
+        this.orig_scale = this.selected.getSelectionScale ();
 
       // check if the selection was clicked  
       if (this.selected.hitTest(mousepos)) {
