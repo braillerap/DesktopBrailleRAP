@@ -3,7 +3,6 @@ import platform
 import threading
 import webview
 import json
-import platform
 import sys
 import serial.tools.list_ports
 import time
