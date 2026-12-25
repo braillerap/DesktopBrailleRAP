@@ -151,7 +151,7 @@ class App extends Component {
     console.log ("backend ready :", option);
     
     let runtime = await backend.get_runtime_options();
-    console.log ("runtime option", runtime);
+    
 
     let params = JSON.parse(option);
     let runparams = JSON.parse(runtime);
@@ -193,7 +193,7 @@ class App extends Component {
   isPrintRequested ()
   {
     let runtime = this.context.GetRuntimeOptions();
-    console.log ("runtime option =", runtime);
+    
     if (runtime.path_svg !== "" && runtime.path_patterns !== "")
     {
       return true;

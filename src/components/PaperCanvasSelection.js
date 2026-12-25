@@ -51,6 +51,57 @@ class PaperCanvasSelection
     }
 
     /*!
+     *\brief Apply a relative rotation to all items in selection
+     * The funtion apply a rotation given by the angle formed by the 2 vectors :
+     * center -> startpt
+     * center -> endpt
+     * 
+     *\param startpt the start point
+     *\param endpt the end point
+     *
+     */
+    AbsoluteRotate(pt) {
+        if (this.selecteditems) {
+            let rotation_point = new this.papercanvas.paper.Point(0, 0);
+            let v1 = new this.papercanvas.paper.Point(0, 0);
+            // read previous angle
+            let current_angle = this.getSelectionAngle();
+
+            if (this.selecteditems.length === 1) {
+                if (this.selecteditems[0].className !== "PointText") {
+                    rotation_point.x = this.selecteditems[0].bounds.center.x;
+                    rotation_point.y = this.selecteditems[0].bounds.center.y;
+                }
+                else {
+                    rotation_point.x = this.selecteditems[0].position.x;
+                    rotation_point.y = this.selecteditems[0].position.y;
+                }
+
+                v1.x = pt.x - rotation_point.x;
+                v1.y = pt.y - rotation_point.y;
+                let angle = this.getSteppedAngle (v1.angle);
+                console.log (v1.angle );
+
+                this.selecteditems[0].rotate(angle - current_angle, rotation_point);
+            }
+            else if (this.selecteditems.length > 1 && this.selection_node) {
+                rotation_point = this.selection_node.bounds.center;
+
+                v1.x = pt.x - rotation_point.x;
+                v1.y = pt.y - rotation_point.y;
+                
+                console.log (v1.angle, v1.angle);
+                let angle = this.getSteppedAngle (v1.angle);
+                for (let item of this.selecteditems) {
+                    item.rotate(angle - current_angle, rotation_point);
+                }
+            }
+
+            this.updateSelectionDisplay();
+        }
+    }
+
+    /*!
      *\brief Bring all item in selection to front (z order)
      *
      */ 
@@ -337,6 +388,24 @@ class PaperCanvasSelection
         if (this.selecteditems)
             return (this.selecteditems.length);
         return (0);
+    }
+
+    /*!
+     *\brief Return normalized angle from the angle in parameter
+     *
+     *\return an angle in degree in [-180,-90,0,90,180]
+     */
+    getSteppedAngle (angle)
+    {
+        let data = [-180.0,-90.0,0.0,90.0,180.0,270.0,360.0];
+        let delta = 45.0;
+
+        for (let i = 0; i < data.length; i++)
+        {
+            if (angle > data[i] - delta && angle < data[i] + delta)
+                return (data[i]);
+        }
+        return 0;
     }
 
     /*!
@@ -834,7 +903,7 @@ class PaperCanvasSelection
      *\param endpt the end point
      *
      */
-    relative_rotate(startpt, endpt) {
+    RelativeRotate(startpt, endpt) {
         if (this.selecteditems) {
             let rotation_point = new this.papercanvas.paper.Point(0, 0);
             let v1 = new this.papercanvas.paper.Point(0, 0);
@@ -854,10 +923,10 @@ class PaperCanvasSelection
                 v1.y = startpt.y - rotation_point.y;
                 v2.x = endpt.x - rotation_point.x;
                 v2.y = endpt.y - rotation_point.y;
-
+                console.log (v2.angle, v1.angle, v2.angle - v1.angle);
                 this.selecteditems[0].rotate(v2.angle - v1.angle, rotation_point);
             }
-            if (this.selecteditems.length > 1 && this.selection_node) {
+            else if (this.selecteditems.length > 1 && this.selection_node) {
                 rotation_point = this.selection_node.bounds.center;
 
                 v1.x = startpt.x - rotation_point.x;
@@ -865,6 +934,7 @@ class PaperCanvasSelection
                 v2.x = endpt.x - rotation_point.x;
                 v2.y = endpt.y - rotation_point.y;
 
+                console.log (v2.angle, v1.angle, v2.angle - v1.angle);
 
                 for (let item of this.selecteditems) {
                     item.rotate(v2.angle - v1.angle, rotation_point);

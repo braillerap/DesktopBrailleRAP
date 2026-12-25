@@ -147,7 +147,7 @@ class AddSVG extends React.Component {
   
   render ()
   {
-    console.log ("pywebview env", pywebview_env);
+    
     return (
       <>
         <h3>{this.context.GetLocaleString("svg.import")}</h3>

@@ -891,21 +891,40 @@ class PaperCanvas extends React.Component {
 
         case mouseMode.ROTATE:
           {
+            
+            let absolute = false;
+            //if (event.key && event.key === 'shift')
+            //  absolute = true; // limit rotation to 0,90,18,270
+            if (event.event.shiftKey)
+            {
+              absolute = true;
+              console.log ("absolute mode");
+            }
 
             let mousepos = new this.paper.Point(0, 0);
             mousepos.x = event.point.x / this.paper.project.activeLayer.scaling.x;
             mousepos.y = event.point.y / this.paper.project.activeLayer.scaling.y;
 
-            let delta = new this.paper.Point(0, 0);
-            delta.x = event.delta.x / this.paper.project.activeLayer.scaling.x;
-            delta.y = event.delta.y / this.paper.project.activeLayer.scaling.y;
+            if (absolute)
+            {
+              if (this.selected.getSelectionCount() > 0) {
+                  this.selected.AbsoluteRotate(mousepos);
+              }
 
-            let start = new this.paper.Point(0, 0);
-            start.x = mousepos.x - delta.x;
-            start.y = mousepos.y - delta.y;
+            }
+            else
+            {
+              let delta = new this.paper.Point(0, 0);
+              delta.x = event.delta.x / this.paper.project.activeLayer.scaling.x;
+              delta.y = event.delta.y / this.paper.project.activeLayer.scaling.y;
 
-            if (this.selected.getSelectionCount() > 0) {
-              this.selected.relative_rotate(start, mousepos);
+              let start = new this.paper.Point(0, 0);
+              start.x = mousepos.x - delta.x;
+              start.y = mousepos.y - delta.y;
+
+              if (this.selected.getSelectionCount() > 0) {
+                  this.selected.RelativeRotate(start, mousepos);
+              }
             }
           }
           break;
