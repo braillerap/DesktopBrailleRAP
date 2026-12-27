@@ -224,7 +224,7 @@ const Position = () => {
                                     } }} />
                         </label>
                     </p>
-                    <div class="flex flex-col md:flex-row">
+                    <div class="flex flex-col md:flex-row -ml-px -mt-px place-content-between">
                         <button
                             onClick={()=>{handleRotate(-90)}}
                             className='btn btn-blue w-full self-end'>-90
