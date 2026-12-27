@@ -56,6 +56,14 @@ const Position = () => {
     const [NewAngle, setNewAngle] = useState(0);
     const [NewScale, setNewScale] = useState(1);
 
+    const handleRotate = (ang) => {
+       
+
+        let canv = GetPaperCanvas();
+        if (canv) {
+            canv.setAngleCurrent(Angle + ang);
+        }
+    }
     const handleSetPosition = (e) => {
         e.stopPropagation();
 
@@ -216,10 +224,20 @@ const Position = () => {
                                     } }} />
                         </label>
                     </p>
-
+                    <div class="flex flex-col md:flex-row">
+                        <button
+                            onClick={()=>{handleRotate(-90)}}
+                            className='btn btn-blue w-full self-end'>-90
+                        </button>
+                        <button
+                            onClick={()=>{handleRotate(+90)}}
+                            className='btn btn-blue w-full self-end'>+90
+                        </button>
+                    </div>                
                     <button
                         onClick={handleSetAngle}
-                        className='btn btn-blue w-full self-end'>{GetLocaleString("position.setangle")}</button>
+                        className='btn btn-blue w-full self-end'>{GetLocaleString("position.setangle")}
+                    </button>
                 </div>
                 <div className="Group -ml-px -mt-px">
                     <div>
