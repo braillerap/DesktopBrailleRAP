@@ -16,7 +16,7 @@ PyQtWebEngine-Qt5==5.15.14
 pyserial==3.5
 PySide2==5.13.2
 python-Levenshtein==0.25.1
-pywebview==5.1
+pywebview==6.1
 pywin32-ctypes==0.2.2
 QtPy==2.4.1
 rapidfuzz==3.9.4
